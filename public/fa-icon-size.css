@@ -1,0 +1,47 @@
+/* Generated: carries theme svg sizing/colour over to Font Awesome <i> icons. */
+.wp-block-navigation__responsive-container-close i[class*="fa-"],.wp-block-navigation__responsive-container-open i[class*="fa-"]{font-size:24px;line-height:1}
+.wp-block-search__button i[class*="fa-"]{font-size:1.25em;line-height:1}
+.wp-block-social-links .wp-social-link i[class*="fa-"]{font-size:1em;line-height:1}
+:where(.wp-block-social-links.is-style-logos-only) .wp-social-link i[class*="fa-"]{font-size:1.25em;line-height:1}
+.wc-block-components-notice-banner>i[class*="fa-"]{color:#fff;line-height:1}
+.elementor-popup-modal .dialog-close-button i[class*="fa-"]{font-size:1em;color:#373a3c;line-height:1}
+.woofilter-bitem-icon i[class*="fa-"],.woofilter-litem-icon i[class*="fa-"]{font-size:1em;line-height:1}
+.lastudio-kit .lakit-carousel__dots.lakit-swiper-pagination-bullets .swiper-pagination-bullet i[class*="fa-"]{font-size:26px;line-height:1}
+.lastudio-kit-icon i[class*="fa-"]{font-size:1em;line-height:1}
+.lakit-btn-more-icon i[class*="fa-"],.lakit-btn_play-icon i[class*="fa-"]{font-size:1em;line-height:1}
+.lakit-icon-inner i[class*="fa-"]{font-size:1em;line-height:1}
+i[class*="fa-"]{color:currentColor!important;line-height:1}
+[data-carousel-next] .elementor-button-icon i[class*="fa-"],[data-carousel-prev] .elementor-button-icon i[class*="fa-"]{font-size:1em;line-height:1}
+.lakit-vtimeline-item__point-content i[class*="fa-"]{font-size:1em;line-height:1}
+.btn-icon i[class*="fa-"]{font-size:1em;line-height:1}
+.e-rating .e-icon-wrapper i[class*="fa-"]{color:var(--e-rating-icon-color);line-height:1}
+.lakit-posts__floating_postformat i[class*="fa-"],.lakit-posts__meta i[class*="fa-"]{font-size:1em;line-height:1}
+.elementor-social-icon i[class*="fa-"]{color:var(--e-social-icon-icon-color);line-height:1}
+.elementor-element .swiper .elementor-swiper-button i[class*="fa-"],.elementor-element .swiper~.elementor-swiper-button i[class*="fa-"],.elementor-lightbox .swiper .elementor-swiper-button i[class*="fa-"],.elementor-lightbox .swiper~.elementor-swiper-button i[class*="fa-"]{font-size:1em;color:hsla(0,0%,93%,.9);line-height:1}
+.elementor-182 .elementor-element.elementor-element-37a730e .elementor-social-icon i[class*="fa-"]{color:var( --e-global-color-0f6769f );line-height:1}
+.elementor-182 .elementor-element.elementor-element-37a730e .elementor-social-icon:hover i[class*="fa-"]{color:var( --e-global-color-746a387 );line-height:1}
+.elementor-182 .elementor-element.elementor-element-acc9a3e .elementor-icon-list-icon i[class*="fa-"]{color:var( --e-global-color-7581bcc );line-height:1}
+.elementor-71 .elementor-element.elementor-element-3f2ed54.elementor-view-default .elementor-icon i[class*="fa-"]{color:var( --e-global-color-428095e );line-height:1}
+.elementor-71 .elementor-element.elementor-element-3f2ed54.elementor-view-default .elementor-icon:hover i[class*="fa-"]{color:var( --e-global-color-501ef18 );line-height:1}
+.elementor-71 .elementor-element.elementor-element-3f2ed54 .elementor-icon i[class*="fa-"]{font-size:24px;line-height:1}
+.elementor-71 .elementor-element.elementor-element-9c623f5 .lakit-cart__close-button i[class*="fa-"]{font-size:28px;line-height:1}
+.elementor-71 .elementor-element.elementor-element-62673f7.elementor-view-default .elementor-icon i[class*="fa-"]{color:var( --e-global-color-428095e );line-height:1}
+.elementor-71 .elementor-element.elementor-element-62673f7.elementor-view-default .elementor-icon:hover i[class*="fa-"]{color:var( --e-global-color-501ef18 );line-height:1}
+.elementor-71 .elementor-element.elementor-element-62673f7 .elementor-icon i[class*="fa-"]{font-size:24px;line-height:1}
+.elementor-71 .elementor-element.elementor-element-c47cefa .lakit-cart__close-button i[class*="fa-"]{font-size:28px;line-height:1}
+@media(max-width:991px){.elementor-71 .elementor-element.elementor-element-62673f7 .elementor-icon i[class*="fa-"]{font-size:20px;line-height:1}}
+@media(max-width:767px){.elementor-71 .elementor-element.elementor-element-3f2ed54 .elementor-icon i[class*="fa-"]{font-size:20px;line-height:1}}
+.elementor-custom-embed-play i[class*="fa-"]{font-size:100px;color:#fff;line-height:1}
+.elementor-icon i[class*="fa-"]{font-size:1em;line-height:1}
+.elementor-widget .elementor-icon-list-icon i[class*="fa-"]{font-size:var(--e-icon-list-icon-size,1em);line-height:1}
+.elementor-lightbox .dialog-lightbox-close-button i[class*="fa-"]{font-size:1em;line-height:1}
+.elementor-lightbox .dialog-lightbox-close-button i[class*="fa-"],.elementor-lightbox .elementor-swiper-button i[class*="fa-"]{color:var(--lightbox-ui-color);line-height:1}
+.elementor-lightbox .dialog-lightbox-close-button:hover i[class*="fa-"],.elementor-lightbox .elementor-swiper-button:hover i[class*="fa-"]{color:var(--lightbox-ui-color-hover);line-height:1}
+.elementor-slideshow__header>i[class*="fa-"]{font-size:1em;color:var(--lightbox-ui-color);line-height:1}
+.elementor-slideshow__header>i[class*="fa-"]{color:var(--lightbox-ui-color-hover);line-height:1}
+.elementor-slideshow__share-links a i[class*="fa-"]{font-size:1.25em;line-height:1}
+.mrweb-products-slider-items .lakit-arrow i[class*="fa-"]{font-size:14px;line-height:1}
+.button i[class*="fa-"]{font-size:1em;line-height:1}
+.lakit--transparency-yes.elementor-section.elementor-sticky:not(.elementor-sticky--effects) .elementor-icon-list-item .elementor-icon-list-icon i[class*="fa-"]{color:currentColor!important;line-height:1}
+.rev-btn i[class*="fa-"]{font-size:0.8em;line-height:1}
+.label-free-shipping i[class*="fa-"]{font-size:1.5em;line-height:1}

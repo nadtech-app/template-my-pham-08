@@ -1,0 +1,570 @@
+/*
+Template:       enzian
+Theme Name:     Enzian Child
+Theme URI:      http://themeforest.net/user/LaStudio/portfolio?ref=LaStudio
+Author:         LA Studio
+Author URI:     http://themeforest.net/user/LaStudio?ref=LaStudio
+Description:    Enzian - Beauty & Cosmetic WooCommerce Theme
+Version:        1.0.0
+Requires at least: 4.4
+Requires PHP: 5.6
+Tags:           beauty, beauty products, beauty products woocommerce, beauty shop, clean, cosmetic, Cosmetic store, Cosmetics shop, ecommerce, ecommerce theme, modern, shop, store, woocommerce, woocommerce theme
+License: 		    GNU General Public License
+License URI: 	  licence/GPL.txt
+Text Domain:    enzian-child
+Domain Path:    /languages/
+*/
+
+/* ----- custom ----- */
+:root {
+	--bdr-img: 5px;
+	--background-color-main-2: #fff4e4;
+	--color-error-main: #F24F66;
+	--color-price-ins: #da291c;
+	--color-border-product: #e1ede7;
+}
+
+ul {
+	list-style: none !important;
+	margin: 0;
+}
+
+/* header */
+@media (min-width: 767px) {
+	.mrweb-menu-main-items .lakit-nav .menu-item:first-child .menu-item-link.menu-item-link-top {
+		padding-left: 0;
+		margin-left: 0;
+	}
+}
+.lakit-burger-wrapall .w--woocart:not(:last-child) {
+	display: none !important;
+}
+.la_wishlist-top {
+	color: var(--e-global-color-428095e);
+}
+.lakit-cart__overlay:before {
+	content: '';
+	background: #0000008f;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+.lakit-cart.lakit-cart--slide-out-layout.lakit-cart-open .lakit-cart__overlay:before {
+	position: fixed;
+}
+.elementor-location-header .elementor-top-section {
+	z-index: auto;
+}
+.mrweb-logo-header-main img {
+	max-height: 50px;
+}
+.elementor-location-header {
+	position: relative;
+	z-index: 10;
+	box-shadow: 0 -4px 5px 5px #0000001a;
+}
+.mrweb-gift-shop img {
+	width: 180px;
+    height: 35px;
+    float: right;
+    object-fit: cover;
+}
+.mrweb-search-header.lakit-ajax-searchform {
+	flex-shrink: 1;
+    margin: 0 8px;
+    max-width: 550px !important;
+    padding: 0;
+    width: 80% !important;
+}
+.mrweb-search-header.lakit-ajax-searchform .lakit-search__field {
+	padding: 4px 20px 4px 52px;
+    height: 45px;
+    font-size: 16px;
+    border: 0;
+    border-radius: 100px;
+    width: 100%;
+    background: #f3f3f3;
+}
+.mrweb-search-header.lakit-ajax-searchform .lakit-search__submit {
+	position: absolute;
+    padding: 0;
+    font-size: 16px;
+    background: transparent;
+    color: var( --e-global-color-428095e );
+    left: 20px;
+	margin: 0;
+}
+.mrweb-sec-header-main .lakit-wishlist-trigger .la-wishlist-count {
+	background-color: var(--theme-secondary-color);
+}
+
+/* product - category */
+.mrweb-col-category-product .elementor-widget-container img {
+	transform: scale(0.9);
+	transition: all 0.3s;
+}
+.mrweb-col-category-product:hover .elementor-widget-container img {
+	transform: scale(1);
+}
+
+/* product tag */
+.mrweb-tag-product-items.elementor-widget-icon-list .elementor-icon-list-item {
+	margin-top: 6px;
+	margin-bottom: 6px;
+}
+.mrweb-tag-product-items.elementor-widget-icon-list .elementor-icon-list-item > a {
+	align-items: center;
+    background-color: #f7fbff;
+    border: 1px solid transparent;
+    border-radius: 33px;
+    color: var(--theme-primary-color);
+    padding: 8px 24px;
+	transition: all 0.3s;
+}
+.mrweb-tag-product-items.elementor-widget-icon-list .elementor-icon-list-item > a:hover {
+	border-color: var(--theme-primary-color);
+}
+
+/* advanced carousel */
+.mrweb-advanced-carousel-items .lakit-carousel__item-inner .lakit-banner__img {
+	aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+/* shop slider */
+.product .product_item--inner .product_item--thumbnail .lakit-embla__slide {
+	border-radius: var(--bdr-img);
+}
+.mrweb-products-slider-items .lakit-arrow {
+	transform: translateY(-200%);
+	width: 30px;
+    height: 30px;
+    background-color: #3d3d3d;
+    border-radius: 50%;
+    color: var(--wp--preset--color--white);
+}
+.mrweb-products-slider-items .lakit-arrow:hover {
+	opacity: 0.8;
+}
+.mrweb-products-slider-items .lakit-arrow svg {
+	width: 14px;
+}
+/* .mrweb-products-slider-items.lastudio-kit ul.products.lakit-products__list li {
+	height: 100%;
+}
+.mrweb-products-slider-items .product_item .product_item--inner {
+	border: 1px solid var(--color-border-product);
+	padding: 10px;
+    background: #fff;
+    border-radius: 10px;
+} */
+
+/* testimonials */
+.mrweb-testimonials-items .lakit-testimonials__comment {
+	order: 2 !important;
+}
+.mrweb-testimonials-items .lakit-testimonials__rating {
+	order: -1;
+}
+
+/* shop */
+.products-grid .product_item--info .product_item--info-inner {
+	display: flex;
+    flex-direction: column;
+}
+.product_item--info .product_item--info-inner .star-rating {
+	order: -1;
+}
+.star-rating>span {
+	color: var(--e-global-color-428095e);
+}
+@media (min-width: 991px) {
+	.wc-toolbar .lasf-custom-dropdown.wc-custom-filters{
+		display: none !important;
+	}
+}
+.featherlight .featherlight-content .la_wishlist-bottom_actions {
+	line-height: 1.3rem;
+}
+.featherlight .featherlight-content .la_wishlist-top {
+	border-bottom: 1px solid var(--theme-border-color);
+}
+.products-grid .button {
+	border-radius: var(--bdr-img);
+	color: var(--theme-link-color);
+}
+.mrweb-tag-product-items.shop-archive.elementor-widget-icon-list .elementor-icon-list-item > a {
+	background-color: #f3f3f3;
+    color: #3d3d3d;
+	font-size: 13px;
+}
+.mrweb-tag-product-items.shop-archive.elementor-widget-icon-list .elementor-icon-list-item > a:hover {
+	border-color: #979797;
+    box-shadow: 2px 2px 4px #00000014;
+}
+body.archive .wc-toolbar-container {
+	z-index: auto;
+	position: relative;
+}
+body.archive .wc-toolbar-container .wc-toolbar {
+	margin-bottom: 15px;
+}
+.mrweb-price-single-product .price ins .amount {
+	color: var(--color-price-ins) !important;
+}
+body.ltr .onsale.la-custom-badge {
+	left: 6px;
+}
+.onsale.la-custom-badge {
+	background-color: var(--theme-secondary-color);
+    color: #fff;
+    top: 6px;
+    border-radius: var(--bdr-img);
+	font-weight: 600;
+}
+.mrweb-sidebar-product .widget-title,
+.la-advanced-product-filters .widget .widget-title,
+.mrweb-sidebar-blog .widget .widget-title {
+	font-size: 20px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+.mrweb-sidebar-product .elementor-widget-container .widget {
+	margin-bottom: 30px;
+}
+.mrweb-sidebar-product .elementor-widget-container .widget ul.menu li,
+.mrweb-sidebar-product .elementor-widget-container .widget_layered_nav ul li {
+	padding: 5px 0;
+    margin-bottom: 0;
+}
+.mrweb-sidebar-product .widget ul.product-categories li a {
+	font-size: 14px;
+}
+.mrweb-sidebar-product .widget ul.product-categories .count,
+.mrweb-sidebar-product .widget_layered_nav .count {
+	font-size: 13px;
+}
+.mrweb-sidebar-product .widget_layered_nav .count {
+	float: right;
+}
+
+/* single product */
+.product_meta .sku {
+	color: var( --e-global-color-428095e );
+}
+body .mrweb-single-product-img.lastudio-kit.elementor-lakit-wooproduct-images .lakit-product-images .woocommerce-product-gallery .flex-control-thumbs {
+	margin-top: 0;
+}
+.mrweb-price-single-product .price ins .amount {
+	font-weight: 600;
+}
+.mrweb-single-product-add-to-cart .elementor-widget-container .elementor-button {
+	width: 100%;
+}
+.mrweb-single-wishlist .cart .wrap-cart-cta,
+.mrweb-single-wishlist .cart .add_wishlist .labtn-text,
+.mrweb-single-product-add-to-cart .la-core-wishlist {
+	display: none;
+}
+.mrweb-single-product-add-to-cart .wrap-cart-cta .quantity,
+.wc-page-content .entry-summary .cart .wrap-cart-cta .quantity {
+	min-width: 100px;
+    text-align: center;
+}
+.cart .add_wishlist:hover {
+	background-color: transparent;
+}
+.mrweb-single-product-add-to-cart .wrap-cart-cta .quantity .qty {
+	max-height: 50px;
+}
+.mrweb-single-wishlist .cart .add_wishlist {
+	margin: 0;
+}
+.single-product .comment-form .comment-form-author, 
+.single-product .comment-form .comment-form-email {
+	width: calc((100% / 2) -(5px* 2));
+}
+.comment-form .comment-form-author, 
+.comment-form .comment-form-email {
+	width: calc((100% / 2) - (5px* 2));
+}
+
+/* contact - page */
+.mrweb-form-contact-items .input-required {
+	display: inline-block;
+    margin-left: 4px;
+    color: var(--color-error-main);
+}
+.mrweb-form-contact-items .lakit-col {
+	position: relative;
+}
+.mrweb-form-contact-items .wpcf7-spinner {
+	position: absolute;
+    margin: 0;
+    bottom: calc(50% - 15px);
+    left: calc(50% - 15px);
+}
+.mrweb-form-contact-items .wpcf7-not-valid-tip {
+	position: relative;
+	font-size: 12px;
+	line-height: 20px;
+}
+
+/* cart - page */
+.cart-collaterals .cart_totals .checkout-button {
+	background-color: var(--theme-primary-color);
+	color: #fff;
+}
+.cart-collaterals .cart_totals .checkout-button:hover {
+	background-color: var(--theme-secondary-color);
+}
+.cart-collaterals .shop_table th,
+.woocommerce-cart .woocommerce td.actions .button {
+	color: var(--e-global-color-428095e);
+}
+.cart-collaterals .shop_table .amount,
+.shop_table td.product-subtotal {
+	color: var(--color-price-ins);
+}
+.woocommerce-cart .woocommerce .cart_totals {
+	top: 10px;
+}
+
+/* checkout - page */
+.cp-item--price, .shop_table td.product-subtotal, 
+.wc-page-content .entry-summary .group_table .woocommerce-grouped-product-list-item__label, 
+.wc-page-content .product_meta a, 
+.wc-page-content .product_meta>span.sku, 
+.wc-page-content .wc-tabs-wrapper .wc-tabs li.active a, 
+.wl-item--price, 
+.wl-item--stock, 
+.woocommerce-checkout-review-order, 
+form.checkout label {
+	color: var(--e-global-color-428095e);
+}
+.button, 
+button[type=submit], 
+input[type=button], 
+input[type=reset], 
+input[type=submit] {
+	background-color: var(--theme-primary-color);
+	color: #fff;
+}
+.button:hover, 
+button[type=submit]:hover, 
+input[type=button]:hover, 
+input[type=reset]:hover, 
+input[type=submit]:hover {
+	background-color: var(--theme-secondary-color);
+}
+
+/* account - page */
+#customer_login>div.active>h2 {
+	color: var(--theme-primary-color);
+}
+
+/* wishlist page */
+.la_wishlist_table .stock {
+	display: flex;
+	gap: 4px;
+}
+
+/* footer */
+.mrweb-sec-footer-top .mrweb-list-icon-items .elementor-icon-list-icon i {
+	width: 28px !important;
+    height: 28px !important;
+    background: var(--theme-primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+}
+.mrweb-footer-media img {
+	height: 11px !important; 
+	margin-bottom: 3px; 
+	padding-left: 5px;
+}
+.mrweb-form-subscribe {
+	position: relative;
+}
+.mrweb-form-subscribe .wpcf7-email {
+	background-color: #fff;
+    border: 0;
+    border-radius: 100px;
+    color: #3d3d3d;
+    padding: 13px 24px;
+    height: auto;
+    width: 100%;
+}
+.mrweb-form-subscribe .wpcf7-not-valid-tip {
+	position: absolute;
+    font-size: 11px;
+    line-height: 20px;
+    bottom: 0;
+    left: 24px;
+}
+.mrweb-form-subscribe .btn-submit-subscribe {
+	position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 22px;
+    background: transparent;
+    border: none;
+    display: flex;
+}
+.mrweb-form-subscribe .btn-submit-subscribe i {
+	width: 16px;
+    height: 16px;
+    font-size: 16px;
+    font-weight: bold;
+}
+.mrweb-form-subscribe-items .wpcf7 form.invalid .wpcf7-response-output {
+	display: none;
+}
+.mrweb-loading:before {
+    content: '';
+    position: absolute;
+    background-image: url(/wp-content/themes/enzian/assets/images/loading.webp);
+    width: 25px;
+    height: 25px;
+    background-repeat: no-repeat;
+    bottom: calc(50% - 12px);
+    left: calc(50% - 12px);
+    object-fit: cover;
+    background-size: cover;
+    animation: spin 1s infinite linear;
+	opacity: 0;
+}
+.mrweb-form-subscribe-items .wpcf7-form.submitting .mrweb-loading:before {
+	opacity: 1;
+	z-index: 9;
+}
+.mrweb-form-subscribe-items .wpcf7-form.submitting .wpcf7-form-control-wrap,
+.mrweb-form-subscribe-items .wpcf7-form.submitting .btn-submit-subscribe {
+	opacity: 0.75;
+	pointer-events: none;
+}
+@keyframes spin {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
+}
+
+/*  */
+@media (max-width: 1279px) {
+	.mrweb-search-header.lakit-ajax-searchform {
+		width: 45% !important;
+	}
+}
+
+/* tablet */
+@media (max-width: 992px) {
+	/* header*/
+	.mrweb-search-header.lakit-ajax-searchform {
+		width: 50% !important;
+	}
+	
+	/* shop */
+	.wc-toolbar .lasf-custom-dropdown.wc-custom-filters{
+		margin-left: 10px;
+	}
+	.open-advanced-shop-filter .la-advanced-product-filters {
+		z-index: 999 !important;
+	}
+	.open-advanced-shop-filter .la-advanced-product-filters {
+		
+	}
+	.la-advanced-product-filters .sidebar-inner--filters {
+		padding-top: 50px;
+	}
+	.close-advanced-product-filters {
+		font-size: 20px
+	}
+	.la-advanced-product-filters .widget .widget-title {
+		font-size: 18px;
+	}
+	
+	/* advanced carousel */
+	.mrweb-advanced-carousel-items.elementor-widget.widget_full_right {
+		max-width: 100% !important;
+	}
+	
+	/* cart - page */
+	.shop_table.woocommerce-cart-form__contents td.actions .button {
+		color: #fff;
+	}
+}
+
+/* mobile */
+@media (max-width: 767px) {
+	/* header */
+	.mrweb-search-header.lakit-ajax-searchform {
+        width: 100% !important;
+        max-width: 100% !important;
+		margin: 0;
+    }
+	.mrweb-logo-header-main img {
+		max-height: 45px;
+	}
+	.lakit-cart--slide-out-layout .lakit-cart__list {
+		width: 100% !important;
+	}
+	
+	/* shop */
+	body.archive .wc-toolbar-container {
+		top: 0;
+	}
+	.mrweb-tag-product-items.elementor-widget-icon-list .elementor-icon-list-item > a {
+		padding: 5px 10px;
+	}
+	
+	/* woocommerce - page */
+	body.woocommerce-checkout .site-content--default>.page-content>.woocommerce,
+	body.woocommerce-account .site-content--default>.page-content>.woocommerce {
+		max-width: 100%;
+    	padding: 0 20px;
+	}
+	#customer_login {
+		margin-top: 0;
+	}
+	
+	/* footer */
+	.elementor-element.lakit-col-width-auto-laptop.lakit-col-align-right.mrweb-col-cskh-footer {
+		width: 100% !important;
+	}
+}
+
+/* mobile */
+@media (max-width: 600px) {
+	/* shop */
+	.wc-toolbar .lasf-custom-dropdown.wc-custom-filters {
+		margin-left: auto;
+	}
+}
+/* ----- end custom ----- */
+
+/* ----- scrollbar ----- */
+body::-webkit-scrollbar-track {
+	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+	background-color: #F5F5F5;
+}
+
+body::-webkit-scrollbar {
+	width: 6px;
+	background-color: #F5F5F5;
+}
+
+body::-webkit-scrollbar-thumb {
+	border-radius: 10px;
+	background-color: var(--theme-primary-color);
+}
+/* ----- end scrollbar ----- */
+
