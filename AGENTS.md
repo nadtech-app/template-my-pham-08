@@ -68,3 +68,9 @@ scripts/            # Asset download scripts
 ## Agent Workflow
 - Edit `.agents/skills/clone-website/` for cloning-workflow changes. It is the canonical skill used by Codex, Cursor, and OpenCode.
 - Keep `.claude/commands/clone-website.md` as a thin Claude Code bridge to the canonical skill; do not duplicate the workflow there.
+
+## Push GitHub: dùng tài khoản nadtech-app (bắt buộc)
+- Remote nằm ở org `nadtech-app` (`https://github.com/nadtech-app/<repo>.git`). Push PHẢI bằng tài khoản `nadtech-app` (đang đăng nhập trong `gh`), KHÔNG dùng `lualua0909` (credential trong macOS keychain, không có quyền → lỗi 403).
+- Repo đã cấu hình sẵn `git config --local credential.helper '!gh auth git-credential'`, nên `git push` thường là được. Nếu vẫn 403 thì push kèm credential của gh:
+  `git -c credential.helper= -c credential.helper='!gh auth git-credential' push -u origin <branch>`
+- Kiểm tra: `gh auth status` phải hiện active account `nadtech-app`, scope có `repo` và `workflow`.
