@@ -1,4 +1,4 @@
-/* gsap-fx.js — site-wide motion: scroll reveal, parallax, counters, hover, click ripple, progress bar.
+/* gsap-fx.js — site-wide motion: directional scroll reveal, split-text headings, clip-path image wipes, parallax, counters, hover, click ripple, progress bar.
    GSAP is loaded from CDN; this file only holds the site's own effect code. */
 (function () {
   if (window.__gsapFx) return;
@@ -22,7 +22,13 @@
 
   var ready = window.gsap ? Promise.resolve() : load("gsap.min.js");
   ready
-    .then(function () { return window.ScrollTrigger ? null : load("ScrollTrigger.min.js"); })
+    .then(function () {
+      return Promise.all([
+        window.ScrollTrigger ? null : load("ScrollTrigger.min.js"),
+        // SplitText is optional: headings fall back to block motion without it.
+        window.SplitText ? null : load("SplitText.min.js").catch(function () {})
+      ]);
+    })
     .then(start)
     .catch(function () { /* CDN blocked: page stays fully usable without motion */ });
 
@@ -41,8 +47,11 @@
   function ok(el) { return !el.closest(SKIP) && !el.dataset.fx; }
 
   function start() {
-    var gsap = window.gsap, ST = window.ScrollTrigger;
+    var gsap = window.gsap, ST = window.ScrollTrigger, Split = window.SplitText;
     gsap.registerPlugin(ST);
+    if (Split) gsap.registerPlugin(Split);
+    var seq = 0; // rotates effect variants so neighbouring blocks never move the same way
+    var P = { transformPerspective: 1100 };
     css();
 
     var bar = document.createElement("div");
@@ -74,16 +83,23 @@
         el.dataset.fx = "1";
         if (el.parentElement && el.parentElement.closest("[data-fx-pending]")) return; // parent already animates
         if (el.getBoundingClientRect().top < vh * 0.9) return; // already on screen: no flash
-        var img = el.tagName === "IMG";
-        gsap.set(el, img ? { autoAlpha: 0, scale: 1.08 } : { autoAlpha: 0, y: 40 });
+        var m = motion(el);
+        el._fx = m;
+        gsap.set(el, m.from);
         el.dataset.fxPending = "1";
       });
       ST.batch("[data-fx-pending]", {
         start: "clamp(top 88%)",
         once: true,
         onEnter: function (batch) {
-          batch.forEach(function (el) { delete el.dataset.fxPending; });
-          gsap.to(batch, { autoAlpha: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out", stagger: 0.08, overwrite: true, clearProps: "transform" });
+          batch.forEach(function (el, i) {
+            delete el.dataset.fxPending;
+            var m = el._fx;
+            if (!m) return;
+            el._fx = null;
+            if (m.split != null) return splitIn(el, m.split, i * 0.12);
+            gsap.to(el, Object.assign({ delay: i * 0.1, overwrite: true, clearProps: "transform,clipPath,filter" }, m.to));
+          });
         }
       });
 
@@ -118,8 +134,8 @@
       document.querySelectorAll("[class*='card'],[class*='service'],article").forEach(function (c) {
         if (c.dataset.fxLift || !ok2(c)) return;
         c.dataset.fxLift = "1";
-        c.addEventListener("mouseenter", function () { gsap.to(c, { y: -6, duration: 0.35, ease: "power2.out" }); });
-        c.addEventListener("mouseleave", function () { gsap.to(c, { y: 0, duration: 0.45, ease: "power2.out" }); });
+        c.addEventListener("mouseenter", function () { gsap.to(c, { y: -6, duration: 0.35, ease: "power2.out", overwrite: "auto" }); });
+        c.addEventListener("mouseleave", function () { gsap.to(c, { y: 0, duration: 0.45, ease: "power2.out", overwrite: "auto" }); });
       });
 
       if (window.matchMedia("(hover: hover)").matches) {
@@ -139,6 +155,59 @@
     }
 
     function ok2(el) { return !el.closest(SKIP); }
+
+    // Picks an entrance by element kind and where it sits: left column flies in from the left,
+    // right column from the right, centred blocks rise / flip / drop / scale in rotation.
+    function motion(el) {
+      var r = el.getBoundingClientRect(), cx = (r.left + r.width / 2) / window.innerWidth;
+      var side = cx < 0.42 ? -1 : cx > 0.58 ? 1 : 0, k = seq++, tag = el.tagName;
+
+      if (tag === "IMG") {
+        var wipes = [["inset(0% 100% 0% 0%)", "inset(0% 0% 0% 0%)"], ["inset(0% 0% 0% 100%)", "inset(0% 0% 0% 0%)"],
+          ["inset(100% 0% 0% 0%)", "inset(0% 0% 0% 0%)"], ["circle(0% at 50% 50%)", "circle(75% at 50% 50%)"],
+          ["polygon(50% 0%, 50% 0%, 50% 100%, 50% 100%)", "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"]];
+        var w = side < 0 ? wipes[0] : side > 0 ? wipes[1] : wipes[2 + k % 3];
+        return { from: { clipPath: w[0], scale: 1.3, autoAlpha: 1 }, to: { clipPath: w[1], scale: 1, duration: 1.4, ease: "expo.inOut" } };
+      }
+
+      if (Split && (tag === "H1" || tag === "H2") && el.textContent.trim().length < 140) {
+        return { from: { autoAlpha: 0 }, split: k % 3 };
+      }
+
+      var text = /^(H[1-6]|P|LI)$/.test(tag), from;
+      if (text) {
+        from = side < 0 ? { x: -90, skewX: 12 } : side > 0 ? { x: 90, skewX: -12 }
+          : [{ y: 60, rotationX: -70 }, { y: 30, filter: "blur(12px)", scale: 1.06 }, { x: k % 2 ? 60 : -60, rotation: k % 2 ? 3 : -3 }][k % 3];
+        return { from: Object.assign({ autoAlpha: 0 }, P, from),
+          to: { autoAlpha: 1, x: 0, y: 0, skewX: 0, rotation: 0, rotationX: 0, scale: 1, filter: "blur(0px)", duration: 1, ease: "power4.out" } };
+      }
+
+      // Cards, products, services, articles.
+      from = side < 0 ? { x: -140, rotationY: 40, transformOrigin: "left center" }
+        : side > 0 ? { x: 140, rotationY: -40, transformOrigin: "right center" }
+        : [{ y: 140, rotationX: -50, transformOrigin: "center bottom" }, { scale: 0.55, rotation: k % 2 ? 9 : -9 },
+           { y: -90, rotationX: 45, transformOrigin: "center top" }, { y: 80, x: k % 2 ? 80 : -80, rotation: k % 2 ? -6 : 6 }][k % 4];
+      return { from: Object.assign({ autoAlpha: 0 }, P, from),
+        to: { autoAlpha: 1, x: 0, y: 0, rotation: 0, rotationX: 0, rotationY: 0, scale: 1, duration: 1.2, ease: k % 2 ? "expo.out" : "back.out(1.4)" } };
+    }
+
+    // Headings break into characters / words; three choreographies rotate so no two headings in a row match.
+    function splitIn(el, v, delay) {
+      gsap.set(el, { autoAlpha: 1 });
+      var s = new Split(el, v === 2 ? { type: "words", mask: "words" } : { type: "words,chars" });
+      var done = function () { s.revert(); gsap.set(el, { clearProps: "opacity,visibility" }); };
+      if (v === 0) {
+        gsap.from(s.chars, { yPercent: 120, rotationX: -100, autoAlpha: 0, transformPerspective: 600, transformOrigin: "50% 100%",
+          duration: 1, ease: "back.out(2)", delay: delay, stagger: { amount: 0.6 }, onComplete: done });
+      } else if (v === 1) {
+        gsap.from(s.chars, { x: function () { return gsap.utils.random(-260, 260); }, y: function () { return gsap.utils.random(-160, 160); },
+          rotation: function () { return gsap.utils.random(-120, 120); }, scale: 0, autoAlpha: 0,
+          duration: 1.3, ease: "expo.out", delay: delay, stagger: { amount: 0.5, from: "random" }, onComplete: done });
+      } else {
+        gsap.from(s.words, { yPercent: function (i) { return i % 2 ? -110 : 110; }, rotation: function (i) { return i % 2 ? -8 : 8; },
+          duration: 1.1, ease: "power4.out", delay: delay, stagger: 0.07, onComplete: done });
+      }
+    }
 
     // Click: press feedback + ripple on any button-like element.
     document.addEventListener("pointerdown", function (e) {
